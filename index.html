@@ -3,14 +3,16 @@ import {
   Play, CheckCircle, Shield, Award, Phone, X, ArrowRight, 
   Activity, MessageCircle, XCircle, ChevronDown, Calendar, 
   Cpu, Crosshair, ShieldCheck, UserCheck, Check, AlertCircle, Eye,
-  Star, Tv, FileText, Globe, Medal, QrCode, Microscope, Gem
+  Star, Tv, FileText, Globe, Medal, QrCode, Microscope, Gem,
+  Stethoscope, Scale, Bone, MoveRight, ExternalLink, HelpCircle,
+  Car, Send
 } from 'lucide-react';
 
 const comparisonFeatures = [
   {
     before: {
       title: "Вынужденная малоподвижность",
-      text: "Вы планируете маршрут так, чтобы меньше ходить. Перелет или длинная встреча становятся испытанием."
+      text: "Каждый шаг приходится рассчитывать. Перелёт или длинная встреча становятся испытанием."
     },
     after: {
       title: "Безграничная мобильность",
@@ -24,7 +26,7 @@ const comparisonFeatures = [
     },
     after: {
       title: "Отказ от лекарств",
-      text: "Вам больше не нужны обезболивающие, чтобы просто уснуть. Вы снова высыпаетесь. А утро начинается без боли."
+      text: "Вам больше не нужны обезболивающие, чтобы просто уснуть. Вы снова высыпаетесь."
     }
   },
   {
@@ -44,33 +46,163 @@ const comparisonFeatures = [
     },
     after: {
       title: "Энергия и фокус",
-      text: "Вы забываете про аптеки и обезболивающие. Ваше внимание направлено на бизнес и семью, а не на борьбу с болью."
+      text: "Ваше внимание направлено на бизнес и семью, а не на борьбу с болью."
     }
   },
   {
     before: {
       title: "Отказ от активных хобби",
-      text: "Путешествия, гольф, теннис, бассейн или охота остались в прошлом. Вы чувствуете, что «сдаете позиции»."
+      text: "Путешествия, гольф, теннис, бассейн или охота остались в прошлом."
     },
     after: {
       title: "Возврат к привычному образу жизни",
-      text: "Вы снова играете в теннис, плаваете или путешествуете. Вы просто встаете и идете, не рассчитывая каждое движение — как будто ничего не было."
+      text: "Вы снова играете в теннис, плаваете или путешествуете. Вы просто встаете и идете — как будто ничего не было."
     }
+  }
+];
+
+// Моковые данные для видеоотзывов (Shorts)
+const shortsReviews = [
+  { id: 1, title: "Замена коленного сустава", tag: "Колено", img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=600&auto=format&fit=crop" },
+  { id: 2, title: "На 4-й день ушла домой", tag: "Тазобедренный", img: "https://images.unsplash.com/photo-1566616213894-2d4e1baee5d8?q=80&w=600&auto=format&fit=crop" },
+  { id: 3, title: "Больше не нужны костыли", tag: "Тазобедренный", img: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=600&auto=format&fit=crop" },
+  { id: 4, title: "Операция при весе 130 кг", tag: "Сложный случай", img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=600&auto=format&fit=crop" },
+  { id: 5, title: "Снова играю в теннис!", tag: "Колено", img: "https://images.unsplash.com/photo-1581579186913-46eaacdf4cbe?q=80&w=600&auto=format&fit=crop" },
+  { id: 6, title: "Как прошла реабилитация", tag: "Тазобедренный", img: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=600&auto=format&fit=crop" },
+  { id: 7, title: "Исправили деформацию", tag: "Сложный случай", img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=600&auto=format&fit=crop" },
+  { id: 8, title: "Отзыв спустя 2 года", tag: "Колено", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=600&auto=format&fit=crop" },
+  { id: 9, title: "Приехала из Казахстана", tag: "Тазобедренный", img: "https://images.unsplash.com/photo-1531123897727-8f129e1bf98c?q=80&w=600&auto=format&fit=crop" },
+  { id: 10, title: "Второе мнение спасло ногу", tag: "Голеностоп", img: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=600&auto=format&fit=crop" },
+];
+
+const faqs = [
+  {
+    q: "Что если робот даст сбой во время операции?",
+    a: "Робот MAKO — это не автономный автомат, а сверхточный инструмент в руках хирурга. Павел Семиченков полностью контролирует процесс. Система обладает функцией Haptic (тактильная обратная связь): если инструмент отклонится от плана хотя бы на 1 мм, робот мгновенно блокирует движение. Это исключает риск повреждения нервов или сосудов."
+  },
+  {
+    q: "Может ли имплантат не прижиться?",
+    a: "Риск отторжения практически сведен к нулю. Мы не используем «усредненные» размеры как в классической хирургии. На основе вашей 3D-модели подбирается конфигурация, точно соответствующая форме вашей кости. Организм принимает такой имплант как естественную часть тела."
+  },
+  {
+    q: "Как долго прослужит сустав? Нужна ли повторная операция?",
+    a: "Благодаря системе MAKO имплантат устанавливается с точностью до 1 мм и 1 градуса относительно оси вашей конечности. Это исключает перекосы и преждевременный износ. Компоненты Stryker рассчитаны на 60–80 лет службы. В 99% случаев это операция «один раз и на всю жизнь»."
+  },
+  {
+    q: "Насколько это больно и когда я смогу ходить без костылей?",
+    a: "Мы используем протокол мультимодальной анальгезии и малоинвазивный доступ (не разрезаем мышцы, а раздвигаем их). Это позволяет блокировать боль до того, как она возникнет. Вы встаете на ноги уже через 4 часа после операции. Полная автономность (вождение авто, лестницы) возвращается в среднем через 10–14 дней."
+  },
+  {
+    q: "Смогу ли я вернуться к спорту и активным поездкам?",
+    a: "Да. Точность установки восстанавливает естественную анатомию. Через 2–4 недели вы сможете вернуться к вождению, длительным перелетам, игре в гольф или теннис. Сустав не будет ощущаться как инородное тело."
+  },
+  {
+    q: "Я живу в другом городе. Как мне проходить реабилитацию?",
+    a: "Вам не нужно оставаться в клинике надолго. После выписки на 4-й день вы возвращаетесь домой. Доктор лично курирует ваше восстановление: вы находитесь на прямой связи с Павлом Сергеевичем в мессенджерах и по телефону. Он оперативно корректирует программу упражнений и следит за динамикой, в какой бы точке мира вы ни находились."
+  },
+  {
+    q: "У меня большой вес. Станет ли это препятствием?",
+    a: "Нет. Мы принимаем пациентов весом до 170 кг, даже если в других клиниках вам отказали. Робот MAKO видит структуру кости в 3D через любые мягкие ткани. Важно: Доктор не рекомендует садиться на диету перед операцией — организму нужны ресурсы для заживления. Мы сначала вернем вам мобильность, а потом вам будет гораздо легче работать над весом."
+  },
+  {
+    q: "Почему такая операция возможна только в частной клинике?",
+    a: "Работа с MAKO требует огромных складских запасов всех линеек имплантатов Stryker, чтобы собрать вашу индивидуальную конфигурацию за 24 часа. В рамках госгарантий такая оперативность и персонализация технически невозможны."
+  },
+  {
+    q: "В каких условиях я буду находиться?",
+    a: "Операция проходит в Москве в клинике Premium-класса. Это полноценный госпиталь с собственной реанимацией, КТ и диагностическим центром. Условия проживания зависят от выбранной программы (от комфортабельных палат до VIP-апартаментов), но неизменными остаются тишина, индивидуальное меню и персональный сервис."
+  }
+];
+
+const stages = [
+  {
+    title: "Экспертный аудит и консультация",
+    text: "Вы присылаете имеющиеся снимки (МРТ/КТ) для предварительного анализа. На очной или онлайн-консультации Павел Семиченков оценивает состояние сустава и подбирает оптимальный протокол операции.",
+    icon: FileText
+  },
+  {
+    title: "Создание 3D-модели в США",
+    text: "Ваши данные отправляются в инженерный центр Stryker (США), где создается персональный план операции. Это международный стандарт, который исключает любые неточности при подборе размера имплантата.",
+    icon: Globe
+  },
+  {
+    title: "Подготовка без лишних поездок",
+    text: "Все необходимые анализы и обследования можно пройти за один визит в клинику. За вами закрепляется персональный менеджер, который решает все организационные вопросы 24/7.",
+    icon: Calendar
+  },
+  {
+    title: "День операции и первый шаг",
+    text: "Госпитализация утром в день операции. Сама процедура длится около 60 минут. Через 4–5 часов после выхода из наркоза, под контролем реабилитолога, вы делаете первые шаги.",
+    icon: Activity
+  },
+  {
+    title: "Возвращение в строй на 4-й день",
+    text: "На четвертые сутки вы самостоятельно уезжаете домой (в том числе за рулем). На этом работа доктора не заканчивается: Павел Семиченков остается с вами на прямой связи. Он лично контролирует ваш прогресс через регулярные отчеты и созвоны, пока не убедится, что сустав работает идеально и боль ушла навсегда.",
+    icon: Car
+  }
+];
+
+const quizQuestions = [
+  {
+    title: "Какой сустав беспокоит?",
+    options: ["Коленный", "Тазобедренный", "Голеностопный"]
+  },
+  {
+    title: "Какова ваша основная цель?",
+    options: ["Избавиться от постоянной боли", "Вернуться в спорт / к активным поездкам", "Исправить хромоту / разную длину ног", "Проконсультироваться после отказа в другой клинике"]
+  },
+  {
+    title: "Есть ли у вас на руках результаты обследований?",
+    options: ["Да, есть КТ / МРТ", "Есть только рентген", "Пока нет свежих снимков"]
+  },
+  {
+    title: "Ваш текущий вес:",
+    subtitle: "Это важно для настройки точности робота. Мы берем пациентов с любым весом.",
+    options: ["До 90 кг", "90 – 120 кг", "Более 120 кг"]
   }
 ];
 
 export default function App() {
   const [isVideoOpen, setIsVideoOpen] = useState(false);
   const [showNotification, setShowNotification] = useState(false);
+  const [openFaq, setOpenFaq] = useState(null);
+
+  // Quiz State
+  const [quizStep, setQuizStep] = useState(0);
+  const [quizAnswers, setQuizAnswers] = useState({});
+  const [phone, setPhone] = useState('');
+  const [isQuizSubmitted, setIsQuizSubmitted] = useState(false);
+
+  const toggleFaq = (index) => {
+    setOpenFaq(openFaq === index ? null : index);
+  };
 
   const handleAction = () => {
     setShowNotification(true);
     setTimeout(() => setShowNotification(false), 3000);
   };
 
+  const handleQuizAnswer = (answer) => {
+    setQuizAnswers({ ...quizAnswers, [quizStep]: answer });
+    setQuizStep(quizStep + 1);
+  };
+
+  const handleQuizSubmit = (e) => {
+    e.preventDefault();
+    if (phone.length > 5) {
+      setIsQuizSubmitted(true);
+    }
+  };
+
   return (
     <div className="min-h-screen font-sans bg-slate-50 text-slate-900 flex flex-col selection:bg-blue-200">
       
+      {/* CSS для скрытия скроллбара, но сохранения прокрутки */}
+      <style dangerouslySetInnerHTML={{__html: `
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      `}} />
+
       {/* Всплывающее уведомление-заглушка для кнопок */}
       {showNotification && (
         <div className="fixed top-24 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-6 py-3 rounded-full shadow-lg flex items-center gap-3 animate-in fade-in slide-in-from-top-4 duration-300">
@@ -136,7 +268,7 @@ export default function App() {
 
               <div className="flex flex-col sm:flex-row gap-4 pt-4">
                 <button 
-                  onClick={handleAction}
+                  onClick={() => document.getElementById('quiz-section').scrollIntoView({ behavior: 'smooth' })}
                   className="bg-blue-900 hover:bg-blue-800 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 flex items-center justify-center gap-2 group active:scale-95"
                 >
                   Обсудить ваш случай
@@ -158,7 +290,7 @@ export default function App() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-6 text-sm font-medium text-slate-700">
                 <div className="flex items-start gap-3 sm:col-span-2 bg-white/60 px-4 py-3 rounded-lg backdrop-blur-sm border border-slate-100 shadow-sm hover:bg-white transition-colors">
                   <CheckCircle className="text-blue-600 shrink-0 mt-0.5" size={20} />
-                  <span className="leading-snug">Операцию проводит П. С. Семиченков — первый хирург в России, внедривший систему MAKO.</span>
+                  <span className="leading-snug">Операцию проводит П. С. Семиченков — первый хирург в России, внедривший систему МАКО</span>
                 </div>
                 <div className="flex items-center gap-3 bg-white/60 px-4 py-3 rounded-lg backdrop-blur-sm border border-slate-100 shadow-sm hover:bg-white transition-colors">
                   <Calendar className="text-blue-600 shrink-0" size={20} />
@@ -166,15 +298,15 @@ export default function App() {
                 </div>
                 <div className="flex items-center gap-3 bg-white/60 px-4 py-3 rounded-lg backdrop-blur-sm border border-slate-100 shadow-sm hover:bg-white transition-colors">
                   <Shield className="text-blue-600 shrink-0" size={20} />
-                  <span className="leading-tight">Имплант Stryker: до 80 лет</span>
+                  <span className="leading-tight">Имплант Stryker: срок службы до 80 лет, не требует замены</span>
                 </div>
                 <div className="flex items-center gap-3 bg-white/60 px-4 py-3 rounded-lg backdrop-blur-sm border border-slate-100 shadow-sm hover:bg-white transition-colors">
                   <Activity className="text-blue-600 shrink-0" size={20} />
-                  <span className="leading-tight">Любой вес и сложность случая</span>
+                  <span className="leading-tight">Работаем со случаями любой сложности и любым весом пациента.</span>
                 </div>
                 <div className="flex items-center gap-3 bg-white/60 px-4 py-3 rounded-lg backdrop-blur-sm border border-slate-100 shadow-sm hover:bg-white transition-colors">
                   <MessageCircle className="text-blue-600 shrink-0" size={20} />
-                  <span className="leading-tight">Доктор на связи 24/7</span>
+                  <span className="leading-tight">Доктор на связи до полного восстановления</span>
                 </div>
               </div>
             </div>
@@ -215,7 +347,7 @@ export default function App() {
           {/* Вводный текст секции */}
           <div className="max-w-4xl mx-auto text-center mb-16">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-8 tracking-tight leading-tight">
-              Вы уже всё перепробовали. Пора сделать то, что работает один раз и навсегда
+              Вы уже перепробовали всё. Пора сделать то, что решит проблему раз и навсегда.
             </h2>
             
             <div className="flex flex-col gap-6 text-left">
@@ -224,21 +356,12 @@ export default function App() {
                   Вы планируете маршрут так, чтобы меньше ходить. Принимаете обезболивающие тайком. Отказываетесь от поездок. <strong className="text-slate-800">И всё равно не решаетесь на операцию — потому что цена ошибки слишком высока.</strong>
                 </p>
               </div>
-              
-              <div className="bg-blue-50/50 p-6 sm:p-8 rounded-2xl border border-blue-100 shadow-sm relative transition-all hover:bg-blue-50 hover:shadow-md">
-                <div className="absolute top-0 right-0 -mt-3 -mr-3 w-12 h-12 bg-blue-200 rounded-full flex items-center justify-center opacity-50 shadow-sm">
-                  <CheckCircle className="text-blue-600" size={24}/>
-                </div>
-                <p className="text-slate-800 leading-relaxed text-lg">
-                  <strong className="text-blue-900">Павел Семиченков</strong> лично подбирает и устанавливает премиальный имплант на основе вашей 3D-модели, используя систему MAKO. Такой подход сохраняет ваши родные ткани и позволяет вернуться к привычной жизни уже через 2 недели.
-                </p>
-              </div>
             </div>
           </div>
 
           {/* Таблица сравнения */}
           <div className="max-w-5xl mx-auto">
-            <h3 className="text-2xl sm:text-3xl font-bold text-center mb-10 text-slate-900">Что изменится за эти пару недель:</h3>
+            <h3 className="text-2xl sm:text-3xl font-bold text-center mb-10 text-slate-900">Что изменится после операции:</h3>
             
             {/* Заголовки для ПК-версии */}
             <div className="hidden md:grid grid-cols-[1fr_auto_1fr] gap-6 items-center mb-6 px-6">
@@ -281,6 +404,183 @@ export default function App() {
                 </div>
               ))}
             </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* Новый Блок: С какими проблемами мы работаем */}
+      <section className="bg-slate-100 py-16 lg:py-24 border-t border-slate-200 relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-4xl mx-auto text-center mb-16">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-6 tracking-tight leading-tight">
+              С какими проблемами мы работаем
+            </h2>
+            <p className="text-xl text-slate-600 leading-relaxed">
+              Многие пациенты обращаются к Павлу Семиченкову, когда боль становится невыносимой, а обычное лечение больше не помогает.
+            </p>
+          </div>
+
+          {/* 3 сустава */}
+          <div className="grid lg:grid-cols-3 gap-6 lg:gap-8 mb-20">
+            {/* 1. Тазобедренный */}
+            <div className="bg-white rounded-[2rem] border border-slate-200/60 shadow-lg shadow-slate-200/40 flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+              <div className="p-6 sm:p-8 border-b border-slate-100 flex items-start gap-4">
+                <div className="w-12 h-12 bg-blue-600 text-white rounded-2xl flex items-center justify-center font-black text-xl shrink-0 shadow-md">1</div>
+                <h4 className="text-xl font-bold text-slate-900 leading-tight mt-1">Проблемы с тазобедренным суставом</h4>
+              </div>
+              <div className="p-6 sm:p-8 flex flex-col gap-6 flex-grow">
+                <div>
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="w-8 h-8 rounded-full bg-rose-50 flex items-center justify-center shrink-0"><AlertCircle size={16} className="text-rose-500"/></div>
+                    <span className="font-bold text-slate-900">Когда пора:</span>
+                  </div>
+                  <p className="text-slate-600 leading-relaxed text-sm sm:text-base pl-11">Боль отдает в пах или ягодицу, становится трудно надеть обувь без помощи близких, вы начали хромать, а ноги кажутся разной длины.</p>
+                </div>
+                
+                <div className="h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent w-full"></div>
+                
+                <div>
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center shrink-0"><CheckCircle size={16} className="text-blue-600"/></div>
+                    <span className="font-bold text-slate-900">Решение:</span>
+                  </div>
+                  <p className="text-slate-600 leading-relaxed text-sm sm:text-base pl-11">Полная замена сустава с помощью робота MAKO.</p>
+                </div>
+              </div>
+              <div className="p-3 mt-auto">
+                <div className="bg-emerald-50/80 rounded-3xl p-5 sm:p-6 border border-emerald-100/50">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Award size={18} className="text-emerald-600"/>
+                    <span className="font-bold text-emerald-900">Результат</span>
+                  </div>
+                  <p className="text-emerald-800/90 font-medium leading-relaxed text-sm sm:text-base">Полное избавление от боли, восстановление одинаковой длины ног и возвращение легкой походки уже через 2 недели.</p>
+                </div>
+              </div>
+            </div>
+
+            {/* 2. Коленный */}
+            <div className="bg-white rounded-[2rem] border border-slate-200/60 shadow-lg shadow-slate-200/40 flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+              <div className="p-6 sm:p-8 border-b border-slate-100 flex items-start gap-4">
+                <div className="w-12 h-12 bg-blue-600 text-white rounded-2xl flex items-center justify-center font-black text-xl shrink-0 shadow-md">2</div>
+                <h4 className="text-xl font-bold text-slate-900 leading-tight mt-1">Проблемы с коленным суставом</h4>
+              </div>
+              <div className="p-6 sm:p-8 flex flex-col gap-6 flex-grow">
+                <div>
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="w-8 h-8 rounded-full bg-rose-50 flex items-center justify-center shrink-0"><AlertCircle size={16} className="text-rose-500"/></div>
+                    <span className="font-bold text-slate-900">Когда пора:</span>
+                  </div>
+                  <p className="text-slate-600 leading-relaxed text-sm sm:text-base pl-11">Колено «заклинивает» или отекает, больно спускаться по лестнице, невозможно полностью разогнуть ногу, а сама нога искривилась (стала «колесом»).</p>
+                </div>
+                
+                <div className="h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent w-full"></div>
+                
+                <div>
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center shrink-0"><CheckCircle size={16} className="text-blue-600"/></div>
+                    <span className="font-bold text-slate-900">Решение:</span>
+                  </div>
+                  <p className="text-slate-600 leading-relaxed text-sm sm:text-base pl-11">Мы меняем сустав полностью или частично (только поврежденную часть), сохраняя здоровые ткани.</p>
+                </div>
+              </div>
+              <div className="p-3 mt-auto">
+                <div className="bg-emerald-50/80 rounded-3xl p-5 sm:p-6 border border-emerald-100/50">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Award size={18} className="text-emerald-600"/>
+                    <span className="font-bold text-emerald-900">Результат</span>
+                  </div>
+                  <p className="text-emerald-800/90 font-medium leading-relaxed text-sm sm:text-base">Полное сгибание и разгибание ноги, ровная ось конечности и отсутствие боли при ходьбе.</p>
+                </div>
+              </div>
+            </div>
+
+            {/* 3. Голеностопный */}
+            <div className="bg-white rounded-[2rem] border border-slate-200/60 shadow-lg shadow-slate-200/40 flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+              <div className="p-6 sm:p-8 border-b border-slate-100 flex items-start gap-4">
+                <div className="w-12 h-12 bg-blue-600 text-white rounded-2xl flex items-center justify-center font-black text-xl shrink-0 shadow-md">3</div>
+                <h4 className="text-xl font-bold text-slate-900 leading-tight mt-1">Проблемы с голеностопным суставом</h4>
+              </div>
+              <div className="p-6 sm:p-8 flex flex-col gap-6 flex-grow">
+                <div>
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="w-8 h-8 rounded-full bg-rose-50 flex items-center justify-center shrink-0"><AlertCircle size={16} className="text-rose-500"/></div>
+                    <span className="font-bold text-slate-900">Когда пора:</span>
+                  </div>
+                  <p className="text-slate-600 leading-relaxed text-sm sm:text-base pl-11">Последствия старых травм и переломов, из-за которых каждый шаг причиняет невыносимую боль.</p>
+                </div>
+                
+                <div className="h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent w-full"></div>
+                
+                <div>
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center shrink-0"><CheckCircle size={16} className="text-blue-600"/></div>
+                    <span className="font-bold text-slate-900">Решение:</span>
+                  </div>
+                  <p className="text-slate-600 leading-relaxed text-sm sm:text-base pl-11">Альтернатива инвалидизации. Вместо «замыкания» (сделать стопу полностью неподвижной), мы устанавливаем современный протез.</p>
+                </div>
+              </div>
+              <div className="p-3 mt-auto">
+                <div className="bg-emerald-50/80 rounded-3xl p-5 sm:p-6 border border-emerald-100/50">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Award size={18} className="text-emerald-600"/>
+                    <span className="font-bold text-emerald-900">Результат</span>
+                  </div>
+                  <p className="text-emerald-800/90 font-medium leading-relaxed text-sm sm:text-base">Мы сохраняем подвижность стопы. Вы сможете ходить нормальным шагом и даже заниматься легким спортом.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Сложные случаи */}
+          <div className="mb-16">
+            <h3 className="text-2xl sm:text-3xl font-bold text-center text-slate-900 mb-10 max-w-4xl mx-auto leading-tight">
+              Павел Семиченков берется за случаи любой сложности, даже если в других клиниках вам отказали:
+            </h3>
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow flex flex-col sm:flex-row items-start gap-5">
+                <div className="w-14 h-14 bg-rose-50 text-rose-600 rounded-xl flex items-center justify-center shrink-0 border border-rose-100">
+                  <Scale size={28} />
+                </div>
+                <div>
+                  <strong className="text-xl text-slate-900 block mb-3">Вес 120–170 кг</strong>
+                  <p className="text-slate-600 leading-relaxed">Мы не требуем экстренного похудения. Точность робота MAKO позволяет идеально установить имплантат при любой комплекции, исключая его расшатывание.</p>
+                </div>
+              </div>
+              <div className="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow flex flex-col sm:flex-row items-start gap-5">
+                <div className="w-14 h-14 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center shrink-0 border border-amber-100">
+                  <Bone size={28} />
+                </div>
+                <div>
+                  <strong className="text-xl text-slate-900 block mb-3">Тяжелые деформации</strong>
+                  <p className="text-slate-600 leading-relaxed">Исправляем искривление оси конечностей («колесо», Х-образные ноги) и возвращаем анатомическую походку.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Второе мнение (смягченный дизайн) */}
+          <div className="bg-white rounded-2xl p-6 sm:p-8 mb-10 border border-slate-200 shadow-sm flex flex-col md:flex-row gap-6 items-start md:items-center">
+            <div className="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center shrink-0 border border-blue-100">
+              <Stethoscope size={32} className="text-blue-600" />
+            </div>
+            <div>
+              <h3 className="text-xl font-bold mb-2 text-slate-900">Подтверждение диагноза и «Второе мнение»</h3>
+              <p className="text-slate-600 leading-relaxed">
+                Не во всех случаях нужна срочная операция. Если вам уже поставили диагноз и рекомендуют замену сустава, но вы сомневаетесь — пришлите ваши снимки (КТ/МРТ) в WhatsApp. Доктор лично изучит их и скажет, действительно ли вам нужна операция или можно обойтись консервативным лечением.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex justify-center">
+              <button 
+                onClick={handleAction}
+                className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white px-10 py-5 rounded-xl font-bold text-lg sm:text-xl transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 flex items-center justify-center gap-3 group active:scale-95"
+              >
+                <MessageCircle size={24} className="group-hover:scale-110 transition-transform" />
+                Отправить снимки на экспертный аудит
+                <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform hidden sm:block ml-2" />
+              </button>
           </div>
         </div>
       </section>
@@ -353,22 +653,13 @@ export default function App() {
                 <p className="text-blue-100 mb-5 leading-relaxed text-sm sm:text-base">
                   Важно понимать: использование робота само по себе не делает операцию малоинвазивной. Робот отвечает за идеальную точность внутри сустава, но <strong className="text-white">сохранение мягких тканей — это исключительная компетенция хирурга</strong>.
                 </p>
-                <p className="text-white font-medium mb-3 text-sm sm:text-base">Павел Семиченков применяет уникальный опыт сочетания робототехники и щадящих доступов:</p>
-                
-                <ul className="space-y-3 mb-5">
-                  <li className="flex gap-3 items-start">
-                    <CheckCircle size={20} className="text-blue-400 shrink-0 mt-0.5" />
-                    <span className="text-blue-50 text-sm sm:text-base"><strong className="text-white">Для коленного сустава (Subvastus):</strong> сохранение целостности четырехглавой мышцы.</span>
-                  </li>
-                  <li className="flex gap-3 items-start">
-                    <CheckCircle size={20} className="text-blue-400 shrink-0 mt-0.5" />
-                    <span className="text-blue-50 text-sm sm:text-base"><strong className="text-white">Для тазобедренного сустава (передний доступ):</strong> инструменты проходят между волокнами мышц, не рассекая их.</span>
-                  </li>
-                </ul>
+                <p className="text-white font-medium mb-6 text-sm sm:text-base leading-relaxed">
+                  Павел Семиченков сочетает робототехнику с малоинвазивными доступами более 12 лет: для коленного (Subvastus) и тазобедренного (передний доступ) суставов.
+                </p>
 
                 <div className="bg-white/10 p-4 sm:p-5 rounded-xl border border-white/10 backdrop-blur-sm flex flex-col sm:flex-row gap-3 items-start sm:items-center">
                   <div className="px-3 py-1 bg-blue-800 text-blue-100 font-bold rounded text-sm uppercase tracking-wider shrink-0">Результат</div>
-                  <span className="text-white font-medium text-sm sm:text-base leading-snug">Минимальная травматизация, аккуратный шов 5–7 см и возможность вернуться к активному движению в кратчайшие сроки.</span>
+                  <span className="text-white font-medium text-sm sm:text-base leading-snug">Шов 5–7 см. Мышцы не рассекаются.</span>
                 </div>
               </div>
             </div>
@@ -409,7 +700,7 @@ export default function App() {
               
               {/* Плашка таймера */}
               <div className="absolute bottom-4 right-4 bg-black/70 backdrop-blur-md px-3 py-1 rounded-md text-white text-sm font-medium">
-                10:00
+                до 10:00
               </div>
 
               <div className="absolute inset-0 flex flex-col items-center justify-center">
@@ -417,7 +708,7 @@ export default function App() {
                   <Play size={40} className="ml-2 sm:ml-3" fill="currentColor" />
                 </div>
                 <p className="text-white mt-6 font-medium text-lg drop-shadow-md translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
-                  Нажмите, чтобы посмотреть отрывок (10 мин)
+                  Нажмите, чтобы посмотреть отрывок (до 10 мин)
                 </p>
               </div>
             </div>
@@ -425,7 +716,7 @@ export default function App() {
             {/* Кнопки призыва к действию (CTA) */}
             <div className="flex flex-col items-center gap-6">
               <button 
-                onClick={handleAction}
+                onClick={() => document.getElementById('quiz-section').scrollIntoView({ behavior: 'smooth' })}
                 className="w-full sm:w-auto bg-blue-900 hover:bg-blue-800 text-white px-10 py-5 rounded-xl font-bold text-lg sm:text-xl transition-all shadow-lg hover:shadow-xl hover:-translate-y-1 flex items-center justify-center gap-3 group active:scale-95"
               >
                 Записаться на бесплатную консультацию
@@ -504,7 +795,7 @@ export default function App() {
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div className="bg-slate-50 p-5 rounded-xl border border-slate-100 hover:shadow-md transition-shadow hover:bg-white">
                     <div className="font-black text-blue-600 text-3xl mb-2">1-й в РФ</div>
-                    <p className="text-sm text-slate-600 leading-relaxed">В 2021 году провел первую в стране операцию MAKO. Ведет мастер-классы для ортопедов из России и СНГ.</p>
+                    <p className="text-sm text-slate-600 leading-relaxed">В 2021 году провел первую в стране операцию по системе MAKO. Павел Сергеевич — не просто практикующий хирург, а сертифицированный инструктор. Он обучает других ортопедов России и СНГ работе на системе MAKO. Это значит, что вы идете к первоисточнику знаний.</p>
                   </div>
                   <div className="bg-slate-50 p-5 rounded-xl border border-slate-100 hover:shadow-md transition-shadow hover:bg-white">
                     <div className="font-black text-blue-600 text-3xl mb-2">8000+</div>
@@ -544,8 +835,8 @@ export default function App() {
                       <Activity className="text-slate-500" size={18} />
                     </div>
                     <div>
-                      <strong className="text-slate-900 text-lg">Автор методики реабилитации</strong>
-                      <p className="text-slate-600 mt-1 leading-relaxed">Разработал систему сопровождения «полного цикла». Это позволяет пациенту восстанавливаться под контролем врача из любой точки мира через онлайн-платформу.</p>
+                      <strong className="text-slate-900 text-lg">Личный контроль до полного восстановления</strong>
+                      <p className="text-slate-600 mt-1 leading-relaxed">Вы не переходите в руки рядовых врачей после операции. Павел Сергеевич лично остается на связи: пишет, звонит и контролирует каждый ваш шаг, пока вы не вернетесь к полноценной активной жизни.</p>
                     </div>
                   </div>
                   
@@ -555,7 +846,7 @@ export default function App() {
                     </div>
                     <div>
                       <strong className="text-slate-900 text-lg">Международный стандарт</strong>
-                      <p className="text-slate-600 mt-1 leading-relaxed">Квалификация подтверждена патентами на изобретения и международными сертификатами.</p>
+                      <p className="text-slate-600 mt-1 leading-relaxed">Прошёл обучение в клиниках Великобритании, Германии, Италии, Швеции, Австрии.</p>
                       <button 
                         onClick={handleAction}
                         className="mt-3 text-blue-600 hover:text-blue-800 font-semibold text-sm flex items-center gap-1 group transition-colors"
@@ -594,6 +885,463 @@ export default function App() {
         </div>
       </section>
 
+      {/* Блок 6: Что говорят пациенты */}
+      <section className="bg-slate-100 py-16 lg:py-24 border-t border-slate-200 relative">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+              <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-3 tracking-tight">
+                Что говорят пациенты
+              </h2>
+              <div className="flex items-center gap-2 text-slate-500 text-sm font-medium">
+                <MoveRight size={18} className="animate-pulse" />
+                <span>Листайте вправо, чтобы посмотреть все {shortsReviews.length} историй</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Горизонтальный скролл */}
+          <div className="relative -mx-4 sm:mx-0">
+            <div className="flex overflow-x-auto gap-4 sm:gap-6 px-4 sm:px-0 pb-8 snap-x snap-mandatory hide-scrollbar scroll-smooth">
+              
+              {shortsReviews.map((review) => (
+                <div 
+                  key={review.id} 
+                  onClick={() => setIsVideoOpen(true)}
+                  className="w-[260px] sm:w-[280px] shrink-0 snap-center rounded-2xl overflow-hidden relative aspect-[9/16] bg-slate-900 cursor-pointer group shadow-md hover:shadow-xl transition-all duration-300"
+                >
+                  <img 
+                    src={review.img} 
+                    alt={review.title}
+                    className="w-full h-full object-cover opacity-80 group-hover:opacity-60 transition-opacity duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/20 to-transparent"></div>
+                  
+                  {/* Кнопка Play */}
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="w-16 h-16 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-white border border-white/30 group-hover:scale-110 group-hover:bg-blue-600 group-hover:border-blue-500 transition-all duration-300">
+                      <Play size={28} className="ml-1" fill="currentColor" />
+                    </div>
+                  </div>
+
+                  {/* Текст внизу карточки */}
+                  <div className="absolute bottom-0 left-0 right-0 p-5">
+                    <div className="inline-block px-2 py-1 bg-white/20 backdrop-blur-md text-white text-xs font-semibold rounded mb-2 border border-white/20">
+                      {review.tag}
+                    </div>
+                    <h3 className="text-white font-bold leading-snug line-clamp-2 drop-shadow-md">
+                      {review.title}
+                    </h3>
+                  </div>
+                </div>
+              ))}
+
+              {/* Пустой блок в конце для отступа при скролле */}
+              <div className="w-4 shrink-0 sm:hidden"></div>
+            </div>
+
+            {/* Градиент скрывающий правый край (только на ПК) */}
+            <div className="hidden sm:block absolute top-0 right-0 bottom-8 w-24 bg-gradient-to-l from-slate-100 to-transparent pointer-events-none z-10"></div>
+          </div>
+
+          {/* Кнопки ссылок */}
+          <div className="mt-8 flex flex-col sm:flex-row justify-center items-center gap-4">
+            <button 
+              onClick={handleAction}
+              className="w-full sm:w-auto bg-blue-100 hover:bg-blue-200 text-blue-800 px-8 py-3.5 rounded-xl font-bold transition-all shadow-sm flex items-center justify-center gap-2 group active:scale-95"
+            >
+              Смотреть все видеоотзывы
+              <ExternalLink size={18} className="group-hover:translate-x-1 transition-transform" />
+            </button>
+            <button 
+              onClick={handleAction}
+              className="w-full sm:w-auto bg-white border border-slate-300 hover:bg-slate-50 text-slate-800 px-8 py-3.5 rounded-xl font-bold transition-all shadow-sm flex items-center justify-center gap-2 group active:scale-95"
+            >
+              Читать текстовые отзывы
+              <ExternalLink size={18} className="text-slate-400 group-hover:translate-x-1 transition-transform" />
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+      {/* Блок 8: Этапы */}
+      <section className="bg-white py-16 lg:py-24 border-t border-slate-200 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16 relative z-10">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-6 tracking-tight leading-tight">
+              Этапы: от первого звонка до выписки
+            </h2>
+          </div>
+
+          <div className="relative max-w-5xl mx-auto">
+            {/* Вертикальная линия (Таймлайн) */}
+            <div className="absolute left-[26px] md:left-1/2 top-4 bottom-4 w-1 bg-blue-200 md:-translate-x-1/2 rounded-full"></div>
+
+            <div className="space-y-8 md:space-y-12">
+              {stages.map((stage, index) => {
+                const Icon = stage.icon;
+                const isEven = index % 2 === 0;
+                
+                return (
+                  <div key={index} className="relative flex flex-col md:flex-row items-center group">
+                    
+                    {/* Иконка */}
+                    <div className="absolute left-0 md:left-1/2 w-14 h-14 bg-white border-4 border-blue-100 rounded-full flex items-center justify-center text-blue-600 shadow-md md:-translate-x-1/2 z-10 transition-all duration-300 group-hover:scale-110 group-hover:border-blue-300">
+                      <Icon size={24} />
+                    </div>
+
+                    {/* Карточка контента */}
+                    <div className={`w-full md:w-1/2 pl-20 md:pl-0 ${isEven ? 'md:pr-16 md:text-right md:ml-0' : 'md:pl-16 md:ml-auto'}`}>
+                      <div className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all duration-300 relative overflow-hidden hover:-translate-y-1">
+                        
+                        {/* Фоновая цифра */}
+                        <div className={`absolute top-4 ${isEven ? 'md:left-6 right-6 md:right-auto' : 'right-6'} text-7xl font-black text-slate-50 opacity-60 pointer-events-none group-hover:text-blue-50 transition-colors duration-300`}>
+                          {index + 1}
+                        </div>
+                        
+                        <div className="relative z-10">
+                          <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mb-3">{stage.title}</h3>
+                          <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
+                            {stage.text.split(/(Stryker|Павел Семиченков)/g).map((part, i) => 
+                              ['Stryker', 'Павел Семиченков'].includes(part) 
+                                ? <strong key={i} className="text-slate-800">{part}</strong> 
+                                : part
+                            )}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* НОВЫЙ Блок: Условия и программы */}
+      <section className="bg-slate-50 py-16 lg:py-24 border-t border-slate-200 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="max-w-4xl mx-auto text-center mb-16">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-6 tracking-tight leading-tight">
+              Условия и программы
+            </h2>
+            <p className="text-lg text-slate-600 leading-relaxed mb-6">
+              Во всех программах операцию проводит лично <strong className="text-slate-900">Павел Семиченков</strong> с использованием роботизированной системы MAKO (США). Стоимость — <strong>от 950 000 ₽</strong>, итоговая зависит от типа импланта и длительности пребывания в клинике.
+            </p>
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-100 text-blue-800 rounded-lg text-sm font-semibold border border-blue-200 shadow-sm">
+              <Shield size={16} /> Работаем только на платной основе — доктор ведёт каждого пациента от первой консультации до полного восстановления.
+            </div>
+          </div>
+
+          <div className="grid lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {/* Программа 1: Стандарт */}
+            <div className="bg-white rounded-3xl border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group">
+              <div className="p-8 border-b border-slate-100 flex flex-col items-center text-center">
+                <div className="w-12 h-12 bg-slate-100 text-slate-600 rounded-full flex items-center justify-center mb-4 font-bold text-xl">1</div>
+                <h3 className="text-2xl font-bold text-slate-900 mb-2">«Стандарт»</h3>
+                <p className="text-slate-500 text-sm">Оптимальное решение для быстрого возвращения в строй.</p>
+              </div>
+              <div className="p-8 flex-grow space-y-4">
+                <div className="flex gap-3"><CheckCircle size={20} className="text-blue-500 shrink-0" /><p className="text-sm text-slate-700"><strong>Технология:</strong> Робот MAKO + металлический имплант Stryker (США).</p></div>
+                <div className="flex gap-3"><Calendar size={20} className="text-blue-500 shrink-0" /><p className="text-sm text-slate-700"><strong>Размещение:</strong> Комфортабельная палата стационара (3 дня в стационаре).</p></div>
+                <div className="flex gap-3"><Activity size={20} className="text-blue-500 shrink-0" /><p className="text-sm text-slate-700"><strong>Сервис:</strong> Помощь в подготовке и дистанционный анализ обследований.</p></div>
+                <div className="flex gap-3"><UserCheck size={20} className="text-blue-500 shrink-0" /><p className="text-sm text-slate-700"><strong>Сопровождение:</strong> Личный контроль Павла Семиченкова до полного восстановления.</p></div>
+              </div>
+            </div>
+
+            {/* Программа 2: Восстановление */}
+            <div className="bg-blue-50/50 rounded-3xl border-2 border-blue-200 shadow-md hover:shadow-xl hover:border-blue-300 transition-all duration-300 flex flex-col overflow-hidden relative">
+              <div className="absolute top-0 left-0 right-0 bg-blue-600 text-white text-xs font-bold text-center py-1 uppercase tracking-widest">Популярный выбор</div>
+              <div className="p-8 pt-10 border-b border-blue-100 flex flex-col items-center text-center">
+                <div className="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mb-4 font-bold text-xl">2</div>
+                <h3 className="text-2xl font-bold text-blue-900 mb-2">«Восстановление»</h3>
+                <p className="text-blue-700/80 text-sm">Для тех, кому важен углубленный чекап и мягкий старт реабилитации.</p>
+              </div>
+              <div className="p-8 flex-grow space-y-4">
+                <div className="flex gap-3"><CheckCircle size={20} className="text-blue-600 shrink-0" /><p className="text-sm text-slate-800"><strong>Технология:</strong> Робот MAKO + металлический имплант Stryker (США).</p></div>
+                <div className="flex gap-3"><Calendar size={20} className="text-blue-600 shrink-0" /><p className="text-sm text-slate-800"><strong>Размещение:</strong> Комфортабельная палата стационара (4 дня в стационаре).</p></div>
+                <div className="flex gap-3"><Stethoscope size={20} className="text-blue-600 shrink-0" /><p className="text-sm text-slate-800"><strong>Медицина:</strong> Полное комплексное обследование в клинике за 1 день перед операцией.</p></div>
+                <div className="flex gap-3"><Activity size={20} className="text-blue-600 shrink-0" /><p className="text-sm text-slate-800"><strong>Реабилитация:</strong> +2 дня расширенного комплекса восстановительных процедур.</p></div>
+                <div className="flex gap-3"><UserCheck size={20} className="text-blue-600 shrink-0" /><p className="text-sm text-slate-800"><strong>Сопровождение:</strong> Личный контроль Павла Семиченкова до полного восстановления.</p></div>
+              </div>
+            </div>
+
+            {/* Программа 3: PREMIUM */}
+            <div className="bg-slate-900 rounded-3xl border border-slate-800 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col overflow-hidden text-white relative">
+              <div className="absolute top-0 right-0 w-64 h-64 bg-yellow-500/10 rounded-full blur-[80px] -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+              <div className="p-8 border-b border-slate-800 flex flex-col items-center text-center relative z-10">
+                <div className="w-12 h-12 bg-yellow-500/20 text-yellow-500 rounded-full flex items-center justify-center mb-4 font-bold text-xl border border-yellow-500/30">3</div>
+                <h3 className="text-2xl font-bold text-white mb-2 tracking-wide uppercase">PREMIUM</h3>
+                <p className="text-slate-400 text-sm">Максимальный ресурс сустава и полная приватность.</p>
+              </div>
+              <div className="p-8 flex-grow space-y-4 relative z-10">
+                <div className="flex gap-3"><Gem size={20} className="text-yellow-500 shrink-0" /><p className="text-sm text-slate-300"><strong className="text-white">Технология:</strong> Робот MAKO + <span className="text-yellow-400">керамический сустав</span> Stryker (максимальная износостойкость).</p></div>
+                <div className="flex gap-3"><Calendar size={20} className="text-yellow-500 shrink-0" /><p className="text-sm text-slate-300"><strong className="text-white">Размещение:</strong> Одноместная VIP-палата (7 дней в клинике). Возможно проживание с родственником.</p></div>
+                <div className="flex gap-3"><Stethoscope size={20} className="text-yellow-500 shrink-0" /><p className="text-sm text-slate-300"><strong className="text-white">Медицина:</strong> Полное комплексное обследование в клинике за 1 день.</p></div>
+                <div className="flex gap-3"><Activity size={20} className="text-yellow-500 shrink-0" /><p className="text-sm text-slate-300"><strong className="text-white">Реабилитация:</strong> +5 дней интенсивного восстановления под наблюдением врачей.</p></div>
+                <div className="flex gap-3"><UserCheck size={20} className="text-yellow-500 shrink-0" /><p className="text-sm text-slate-300"><strong className="text-white">Сопровождение:</strong> Личный контроль Павла Семиченкова до полного восстановления.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* НОВЫЙ Блок: Квиз + Форма */}
+      <section id="quiz-section" className="bg-white py-16 lg:py-24 border-t border-slate-200">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div className="text-center mb-12">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-6 tracking-tight leading-tight">
+              Рассчитайте стоимость и получите предварительный план восстановления
+            </h2>
+            <p className="text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto">
+              Ответьте на 4 вопроса, чтобы Павел Сергеевич подготовил экспертное заключение по вашему случаю.
+            </p>
+          </div>
+
+          <div className="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden">
+            {/* Прогресс бар */}
+            {!isQuizSubmitted && (
+              <div className="bg-slate-50 border-b border-slate-100 p-4 sm:px-8 flex items-center justify-between">
+                <span className="text-sm font-bold text-slate-500 uppercase tracking-wider">Шаг {quizStep + 1} из {quizQuestions.length + 1}</span>
+                <div className="flex gap-1">
+                  {[...Array(quizQuestions.length + 1)].map((_, i) => (
+                    <div key={i} className={`h-2 rounded-full transition-all duration-300 ${i <= quizStep ? 'w-8 bg-blue-600' : 'w-4 bg-slate-200'}`}></div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div className="p-6 sm:p-10">
+              {!isQuizSubmitted ? (
+                <>
+                  {/* Вопросы квиза */}
+                  {quizStep < quizQuestions.length && (
+                    <div className="animate-in fade-in slide-in-from-right-4 duration-300">
+                      <h3 className="text-2xl font-bold text-slate-900 mb-2">{quizQuestions[quizStep].title}</h3>
+                      {quizQuestions[quizStep].subtitle && <p className="text-slate-500 mb-6">{quizQuestions[quizStep].subtitle}</p>}
+                      <div className={`grid gap-4 mt-8 ${quizQuestions[quizStep].options.length > 3 ? 'sm:grid-cols-2' : ''}`}>
+                        {quizQuestions[quizStep].options.map((option, idx) => (
+                          <button 
+                            key={idx}
+                            onClick={() => handleQuizAnswer(option)}
+                            className="w-full text-left p-5 rounded-xl border-2 border-slate-100 hover:border-blue-500 hover:bg-blue-50 transition-all font-medium text-slate-700 hover:text-blue-900 flex items-center justify-between group active:scale-95"
+                          >
+                            {option}
+                            <div className="w-5 h-5 rounded-full border-2 border-slate-300 group-hover:border-blue-500 flex items-center justify-center">
+                              <div className="w-2.5 h-2.5 rounded-full bg-blue-500 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                            </div>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Последний шаг: Форма сбора контактов */}
+                  {quizStep === quizQuestions.length && (
+                    <div className="animate-in fade-in slide-in-from-right-4 duration-300 text-center max-w-lg mx-auto">
+                      <div className="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <CheckCircle size={32} />
+                      </div>
+                      <h3 className="text-2xl font-bold text-slate-900 mb-4">Ваши ответы приняты</h3>
+                      <p className="text-slate-600 mb-8">Чтобы мы могли рассчитать итоговую стоимость и подготовить план, укажите ваш телефон.</p>
+                      
+                      <form onSubmit={handleQuizSubmit} className="space-y-4">
+                        <input 
+                          type="tel" 
+                          placeholder="+7 (999) 000-00-00" 
+                          required
+                          value={phone}
+                          onChange={(e) => setPhone(e.target.value)}
+                          className="w-full px-5 py-4 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:ring-0 outline-none text-lg text-center transition-colors"
+                        />
+                        <button 
+                          type="submit"
+                          className="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white px-8 py-4 rounded-xl font-bold text-lg transition-all shadow-md flex items-center justify-center gap-2 active:scale-95"
+                        >
+                          Получить расчет в WhatsApp
+                        </button>
+                      </form>
+                      <p className="text-xs text-slate-400 mt-4">Нажимая кнопку, вы даете согласие на обработку персональных данных</p>
+                    </div>
+                  )}
+                </>
+              ) : (
+                /* Экран успеха (Success State) */
+                <div className="animate-in zoom-in-95 fade-in duration-500 text-center max-w-2xl mx-auto py-8">
+                  <div className="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <Check size={40} />
+                  </div>
+                  <h3 className="text-3xl font-bold text-slate-900 mb-4">Ваша заявка принята!</h3>
+                  <p className="text-lg text-slate-600 mb-8">
+                    Ассистент доктора свяжется с вами в течение 30 минут (в рабочее время с 9:00 до 21:00), чтобы уточнить детали и согласовать время консультации.
+                  </p>
+                  
+                  <div className="bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-100 mb-8">
+                    <p className="font-bold text-slate-900 mb-4">Если вы хотите получить ответ быстрее или сразу отправить снимки (МРТ/КТ):</p>
+                    <p className="text-slate-600 mb-6">Напишите нам в удобный мессенджер. Личный куратор ответит вам прямо сейчас.</p>
+                    <div className="flex flex-col sm:flex-row justify-center gap-4">
+                      <button onClick={handleAction} className="bg-[#25D366] hover:bg-[#20bd5a] text-white px-6 py-3 rounded-lg font-bold transition-all shadow-sm flex items-center justify-center gap-2">
+                        <MessageCircle size={20} /> Написать в WhatsApp
+                      </button>
+                      <button onClick={handleAction} className="bg-[#0088cc] hover:bg-[#0077b5] text-white px-6 py-3 rounded-lg font-bold transition-all shadow-sm flex items-center justify-center gap-2">
+                        <Send size={20} /> Написать в Telegram
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col items-center gap-4">
+                    <p className="text-slate-500 font-medium">Пока ждёте звонка — узнайте всё до консультации:</p>
+                    <p className="text-sm text-slate-500 max-w-md">Полная лекция Павла Семиченкова — 67 минут о том, какие импланты реально служат 80 лет, как проходит восстановление по дням и почему реабилитационный центр вам не понадобится.</p>
+                    <button 
+                      onClick={() => setIsVideoOpen(true)}
+                      className="text-blue-700 hover:text-blue-800 font-bold text-lg flex items-center gap-2 group transition-colors mt-2"
+                    >
+                      Смотреть полную лекцию <Play size={16} className="group-hover:translate-x-1 transition-transform" />
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Блок 7: Прозрачность процесса (FAQ) - Перемещен вниз */}
+      <section className="bg-slate-50 py-16 lg:py-24 relative border-t border-slate-200">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <div className="text-center mb-16">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white text-slate-600 text-sm font-semibold tracking-wide border border-slate-200 mb-6 shadow-sm">
+              <HelpCircle size={16} /> FAQ
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mb-6 tracking-tight leading-tight">
+              Прозрачность процесса: ответы на критические вопросы
+            </h2>
+            <p className="text-xl text-slate-600 leading-relaxed max-w-3xl mx-auto">
+              Мы понимаем, что при выборе хирургии такого уровня важна каждая деталь. Здесь — честные ответы на то, что обычно беспокоит наших пациентов.
+            </p>
+          </div>
+
+          <div className="space-y-4">
+            {faqs.map((faq, index) => {
+              const isOpen = openFaq === index;
+              return (
+                <div 
+                  key={index} 
+                  onClick={() => toggleFaq(index)}
+                  className={`border rounded-2xl transition-all duration-300 cursor-pointer overflow-hidden ${
+                    isOpen 
+                      ? 'border-blue-300 shadow-md bg-blue-50/30' 
+                      : 'border-slate-200 shadow-sm bg-white hover:border-blue-200 hover:shadow-md'
+                  }`}
+                >
+                  <div className="p-6 flex items-center justify-between gap-4">
+                    <h3 className={`text-lg sm:text-xl font-bold transition-colors ${isOpen ? 'text-blue-900' : 'text-slate-900'}`}>
+                      {faq.q}
+                    </h3>
+                    <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-colors duration-300 ${isOpen ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-500'}`}>
+                      <ChevronDown size={20} className={`transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
+                    </div>
+                  </div>
+                  
+                  <div className={`grid transition-all duration-300 ease-in-out ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
+                    <div className="overflow-hidden">
+                      <div className="p-6 pt-0 text-slate-600 leading-relaxed text-base sm:text-lg border-t border-slate-100/0">
+                        {/* Выделяем жирным некоторые ключевые слова для лучшей читаемости */}
+                        {faq.a.split(/(MAKO|Stryker|Павел Семиченков|Павлом Сергеевичем|Haptic|Subvastus|до 170 кг)/g).map((part, i) => 
+                          ['MAKO', 'Stryker', 'Павел Семиченков', 'Павлом Сергеевичем', 'Haptic', 'Subvastus', 'до 170 кг'].includes(part) 
+                            ? <strong key={i} className="text-slate-800">{part}</strong> 
+                            : part
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="mt-12 text-center bg-slate-50 rounded-2xl p-8 border border-slate-200">
+            <h4 className="text-xl font-bold text-slate-900 mb-4">Не нашли ответ на свой вопрос?</h4>
+            <p className="text-slate-600 mb-6">Свяжитесь с нами напрямую, мы подробно разберем вашу ситуацию.</p>
+            <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
+              <button 
+                onClick={handleAction}
+                className="w-full sm:w-auto bg-[#25D366] hover:bg-[#20bd5a] text-white px-8 py-3.5 rounded-xl font-bold transition-all shadow-md flex items-center justify-center gap-2 group active:scale-95"
+              >
+                <MessageCircle size={20} className="group-hover:scale-110 transition-transform" />
+                Написать в WhatsApp
+              </button>
+              <button 
+                onClick={handleAction}
+                className="w-full sm:w-auto bg-blue-900 hover:bg-blue-800 text-white px-8 py-3.5 rounded-xl font-bold transition-all shadow-md flex items-center justify-center gap-2 group active:scale-95"
+              >
+                <Phone size={18} className="group-hover:scale-110 transition-transform" />
+                Заказать звонок
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      {/* Подвал (Футер) */}
+      <footer className="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-3 gap-8 items-start mb-8 border-b border-slate-800 pb-8">
+            
+            <div className="space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-xl shadow-sm">
+                  C
+                </div>
+                <div className="leading-tight">
+                  <div className="font-bold text-white text-lg tracking-tight">Клиника Семиченкова</div>
+                  <div className="text-xs text-blue-400 font-semibold tracking-wide uppercase">Роботизированная хирургия</div>
+                </div>
+              </div>
+              <p className="text-sm">Премиальное эндопротезирование суставов в Москве с использованием робота MAKO.</p>
+            </div>
+
+            <div className="space-y-2 md:text-center">
+              <h4 className="text-white font-bold mb-4">Контакты</h4>
+              <a href="tel:+74950000000" className="block text-lg font-bold text-white hover:text-blue-400 transition-colors">+7 (495) 000-00-00</a>
+              <p className="text-sm">Ежедневно с 9:00 до 21:00</p>
+              <p className="text-sm pt-2">г. Москва, ул. Медицинская, д. 1</p>
+            </div>
+
+            <div className="md:text-right space-y-4">
+              <button onClick={handleAction} className="w-full md:w-auto bg-slate-800 hover:bg-slate-700 text-white px-6 py-2 rounded-lg font-medium transition-all text-sm">
+                Заказать обратный звонок
+              </button>
+              <div className="flex gap-4 md:justify-end mt-4">
+                <button onClick={handleAction} className="w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center transition-colors text-white">
+                  <MessageCircle size={20} />
+                </button>
+                <button onClick={handleAction} className="w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 flex items-center justify-center transition-colors text-white">
+                  <Send size={20} />
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+            <p>© 2026 Клиника Семиченкова. Все права защищены.</p>
+            <button onClick={handleAction} className="hover:text-slate-300 transition-colors underline underline-offset-4">Политика конфиденциальности</button>
+          </div>
+          
+          <div className="mt-8 pt-4 border-t border-slate-800/50 text-center text-[10px] sm:text-xs uppercase tracking-widest text-slate-600 font-bold border border-slate-800/50 p-3 rounded">
+            Имеются противопоказания. Необходима консультация специалиста.
+          </div>
+        </div>
+      </footer>
+
       {/* Интерактивное модальное окно с видео (отзывы) */}
       {isVideoOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
@@ -604,7 +1352,7 @@ export default function App() {
           
           <div className="bg-white rounded-2xl shadow-2xl w-full max-w-4xl overflow-hidden relative z-10 animate-in fade-in zoom-in-95 duration-200">
             <div className="flex justify-between items-center p-4 border-b border-slate-100">
-              <h3 className="font-bold text-lg text-slate-900">Реальные истории восстановления (4-й день)</h3>
+              <h3 className="font-bold text-lg text-slate-900">Реальные истории восстановления</h3>
               <button 
                 onClick={() => setIsVideoOpen(false)}
                 className="p-2 hover:bg-slate-100 rounded-full transition-colors active:bg-slate-200"
@@ -635,10 +1383,10 @@ export default function App() {
                 Сотни пациентов уже отказались от костылей на второй неделе после операции. Убедитесь сами, посмотрев дневники реабилитации.
               </p>
               <button 
-                onClick={handleAction}
+                onClick={() => document.getElementById('quiz-section').scrollIntoView({ behavior: 'smooth' })}
                 className="bg-blue-100 hover:bg-blue-200 text-blue-800 px-6 py-2 rounded-lg font-semibold transition-colors whitespace-nowrap"
               >
-                Хочу так же
+                Узнать стоимость
               </button>
             </div>
           </div>
